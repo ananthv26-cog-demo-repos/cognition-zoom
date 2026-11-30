@@ -35,6 +35,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import listen  # noqa: E402
+import mute  # noqa: E402
 
 API = "https://api.elevenlabs.io/v1"
 DEFAULT_MODEL = "eleven_turbo_v2_5"
@@ -108,7 +109,13 @@ def arm_mic_approver() -> None:
         subprocess.Popen([helper], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def warn_if_muted() -> None:
+    if mute.muted():
+        print("mic is muted (scripts/mute.py off); the meeting will not hear this", file=sys.stderr)
+
+
 def play(wav_path: str) -> None:
+    warn_if_muted()
     if platform.system() == "Darwin":
         arm_mic_approver()
         subprocess.run(["afplay", wav_path], check=True)
@@ -134,6 +141,7 @@ def wait_for_turn(max_wait: float) -> None:
 
 
 def fallback(text: str) -> None:
+    warn_if_muted()
     if platform.system() == "Darwin":
         arm_mic_approver()   # say -a raises the same devin-remote mic TCC prompt
         cmd = ["say", "-a", "BlackHole 2ch", text]
