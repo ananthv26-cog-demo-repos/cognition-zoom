@@ -299,6 +299,12 @@ python3 scripts/converse.py --name "Mac VM 1" --voice Roger --persona ~/persona.
 - If every listen comes back empty while the other VM is audibly talking (Wispr shows their line, listen.py does
   not), the Zoom **speaker** is on the wrong device — Zoom defaults it to BlackHole 2ch (the mic); set 16ch.
 
+- Going quiet without leaving (Linux): `scripts/mute.py on` mutes `DevinMicSrc` (Zoom's mic) so nothing played
+  into `devin_mic` reaches the meeting; `scripts/mute.py off` restores it, `scripts/mute.py` prints `muted`/`live`.
+  Zoom's own mic icon stays on. `speak.py`/`converse.py` warn `mic is muted` on stderr — if a line was "said" but
+  nobody heard it, check this first. Verified 2026-11-30: tone into `devin_mic` read RMS ~2500 on `devin_mic_src`
+  live, 0 muted.
+
 ### Manual loop (fallback / when you want to think per turn yourself)
 
 ```bash
