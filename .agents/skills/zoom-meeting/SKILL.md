@@ -103,7 +103,8 @@ Then with computer use:
    defaulted it to BlackHole 2ch (the mic) on two VMs; it must be 16ch.
    **More (…) > Show captions** turns on live captions without host involvement and transcribes the `say` text
    (verified: "Hello from Devon1, Testing Captions").
-4. Leave: hover the window, **Leave > Leave meeting**, then `pkill -x zoom.us`.
+4. Leave: hover the window, **Leave > Leave meeting**, then `scripts/leave_zoom.sh "Mac VM 1"` (quits zoom.us and
+   the chrome-mode Chrome profile; `pkill -x zoom.us` by hand is the same for the desktop app).
 
 Gotchas:
 - `https://zoom.us/client/latest/Zoom.pkg` (no `archType`) is an **x86_64-only** build; on the arm64 VM `open`
@@ -168,7 +169,9 @@ re-fires the deep link if only the "Zoom Workplace" sign-in window is up):
    (verified: "Hello from Bevin on Linux. This is a quick roundbox...", "Testing Popley Pot" for "Testing paplay path").
 4. Zoom's own output goes to `zoom_out`; capture it with `parecord --device=zoom_out.monitor out.wav`, or
    `scripts/listen.py --seconds 15` to get an ElevenLabs Scribe transcript of what the meeting said.
-5. Leave: **Leave > Leave meeting**, then `pkill -f /opt/zoom/zoom`.
+5. Leave: **Leave > Leave meeting**, then `scripts/leave_zoom.sh "Linux VM 1"`: stops `/opt/zoom/zoom` (and the
+   chrome-mode Chrome profile) and unloads `devin_mic` / `zoom_out` / `devin_mic_src`. Pass `--keep-audio` when
+   rejoining right away; re-running it is harmless. Do not `pkill -f /usr/bin/zoom`: that is only the launcher.
 
 Gotchas:
 - Zoom's Linux client **does not list `*.monitor` sources as microphones** ("Zoom cannot detect your microphone").

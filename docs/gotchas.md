@@ -155,6 +155,11 @@ script that implements it is named so nobody has to rediscover it.
   preview or meeting window; `wmctrl -l` lists windows to confirm Zoom started (`~/zoom-desktop.log` has stderr).
 - [linux] **`pkill -f zoom` killed my shell.** `-f` matches the full command line, including the shell running
   the `pkill`. Use `pkill -f /opt/zoom/zoom` from a one-shot command, or `pkill -x zoom`.
+- [linux] **`pkill -f /usr/bin/zoom` leaves the meeting running.** `/usr/bin/zoom` is a symlink to
+  `/opt/zoom/ZoomLauncher`, which stays alive as the *parent* of the real client `/opt/zoom/zoom` (both carry the
+  deep link in argv). Killing the launcher orphans the client and it stays in the meeting. SIGTERM `/opt/zoom/zoom`
+  instead; the launcher, `ZoomWebviewHost` and `crashpad_handler` then exit by themselves (verified Zoom 7.2.5).
+  `scripts/leave_zoom.sh` does this (macOS has no launcher: the process is `zoom.us`).
 - [linux] **espeak-ng captions mishear names** ("Bevin", "Popley Pot"). The voice is robotic; fine as proof,
   use a real TTS (ElevenLabs/OpenAI -> WAV -> `paplay --device=devin_mic`) for the demo.
 
